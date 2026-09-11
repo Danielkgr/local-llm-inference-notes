@@ -1,0 +1,556 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "share": "disabled",
+  "autoupdate": false,
+  "provider": {
+    "box": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Second machine, llama-swap (conditional)",
+      "options": {
+        "baseURL": "https://worker.invalid/v1"
+      },
+      "models": {
+        "02. Model-A-26B-A4B (long-context)": {
+          "name": "Model-A-26B-A4B (Box)",
+          "limit": {
+            "context": 262144,
+            "output": 16000
+          },
+          "reasoning": true,
+          "variants": {
+            "on": {
+              "disabled": true
+            },
+            "off": {
+              "disabled": true
+            },
+            "none": {
+              "disabled": true
+            },
+            "minimal": {
+              "disabled": true
+            },
+            "low": {
+              "disabled": true
+            },
+            "medium": {
+              "disabled": true
+            },
+            "high": {
+              "disabled": true
+            },
+            "xhigh": {
+              "disabled": true
+            },
+            "max": {
+              "disabled": true
+            }
+          }
+        },
+        "04. Model-B-VL-8B (variant-tag, Q8_0)": {
+          "name": "Model-B-VL-8B (Box)",
+          "limit": {
+            "context": 131072,
+            "output": 8000
+          }
+        },
+        "05. Model-C-31B-QAT (variant-tag, Q4_K_M)": {
+          "name": "Model-C-31B-QAT (Box)",
+          "limit": {
+            "context": 65536,
+            "output": 16000
+          },
+          "reasoning": true,
+          "variants": {
+            "on": {
+              "disabled": true
+            },
+            "off": {
+              "disabled": true
+            },
+            "none": {
+              "disabled": true
+            },
+            "minimal": {
+              "disabled": true
+            },
+            "low": {
+              "disabled": true
+            },
+            "medium": {
+              "disabled": true
+            },
+            "high": {
+              "disabled": true
+            },
+            "xhigh": {
+              "disabled": true
+            },
+            "max": {
+              "disabled": true
+            }
+          }
+        },
+        "11. Model-D-30B (variant-tag, agentic)": {
+          "name": "Model-D-30B (Box)",
+          "limit": {
+            "context": 131072,
+            "output": 16000
+          },
+          "reasoning": true,
+          "variants": {
+            "high": {
+              "disabled": true
+            },
+            "medium": {
+              "disabled": true
+            },
+            "low": {
+              "disabled": true
+            },
+            "xhigh": {
+              "disabled": true
+            },
+            "none": {
+              "disabled": true
+            },
+            "minimal": {
+              "disabled": true
+            },
+            "max": {
+              "disabled": true
+            }
+          }
+        },
+        "14. Model-E-27B (Q5_K_M)": {
+          "name": "Model-E-27B (Box)",
+          "limit": {
+            "context": 172032,
+            "output": 32000
+          },
+          "reasoning": true,
+          "variants": {
+            "xhigh": {
+              "disabled": true
+            },
+            "medium": {
+              "disabled": true
+            },
+            "low": {
+              "disabled": true
+            },
+            "off": {
+              "disabled": true
+            },
+            "none": {
+              "disabled": true
+            },
+            "minimal": {
+              "disabled": true
+            },
+            "high": {
+              "disabled": true
+            },
+            "max": {
+              "disabled": true
+            }
+          },
+          "options": {
+            "reasoning_budget_tokens": 16000
+          }
+        },
+        "18. Model-F-30B (Q4_K_M)": {
+          "name": "Model-F-30B (Box)",
+          "limit": {
+            "context": 32768,
+            "output": 16000
+          },
+          "reasoning": true,
+          "variants": {
+            "full": {
+              "disabled": true
+            },
+            "low": {
+              "disabled": true
+            },
+            "off": {
+              "disabled": true
+            },
+            "none": {
+              "disabled": true
+            },
+            "minimal": {
+              "disabled": true
+            },
+            "medium": {
+              "disabled": true
+            },
+            "high": {
+              "disabled": true
+            },
+            "xhigh": {
+              "disabled": true
+            },
+            "max": {
+              "disabled": true
+            }
+          }
+        },
+        "19. Model-G (variant-tag Q4_K_M)": {
+          "name": "Model-G (Box)",
+          "limit": {
+            "context": 131072,
+            "output": 16000
+          },
+          "reasoning": true,
+          "variants": {
+            "xhigh": {
+              "disabled": true
+            },
+            "medium": {
+              "disabled": true
+            },
+            "low": {
+              "disabled": true
+            },
+            "off": {
+              "disabled": true
+            },
+            "none": {
+              "disabled": true
+            },
+            "minimal": {
+              "disabled": true
+            },
+            "high": {
+              "disabled": true
+            },
+            "max": {
+              "disabled": true
+            }
+          }
+        }
+      }
+    },
+    "strix-model-j": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Strix Model-J (agent)",
+      "options": {
+        "baseURL": "https://coding.invalid/v1"
+      },
+      "models": {
+        "model-j-agent-strix": {
+          "name": "Model-J",
+          "limit": {
+            "context": 131072,
+            "output": 20408
+          },
+          "options": {
+            "temperature": 0.6,
+            "top_p": 0.95
+          },
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "reasoning": true,
+          "variants": {
+            "on": {
+              "disabled": true
+            },
+            "off": {
+              "disabled": true
+            },
+            "none": {
+              "disabled": true
+            },
+            "minimal": {
+              "disabled": true
+            },
+            "low": {
+              "disabled": true
+            },
+            "medium": {
+              "disabled": true
+            },
+            "high": {
+              "disabled": true
+            },
+            "xhigh": {
+              "disabled": true
+            },
+            "max": {
+              "disabled": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "model": "box/14. Model-E-27B (Q5_K_M)",
+  "small_model": "strix-model-j/model-j-agent-strix",
+  "agent": {
+    "general": {
+      "model": "strix-model-j/model-j-agent-strix",
+      "permission": {
+        "*": "allow",
+        "bash": {
+          "*": "allow",
+          "git push*": "ask",
+          "sudo *": "ask",
+          "* /etc/*": "ask",
+          "* /example/*": "ask",
+          "* ~/.config/*": "ask",
+          "* --no-verify*": "ask",
+          "* /example/tools/*": "allow",
+          "rm -rf /": "deny",
+          "rm -rf / *": "deny",
+          "rm -rf ~": "deny",
+          "rm -rf ~/": "deny",
+          "sudo rm -rf *": "deny",
+          "mkfs*": "deny",
+          "git push --force origin main*": "deny",
+          "git push --force origin master*": "deny",
+          "git push -f origin main*": "deny",
+          "git push -f origin master*": "deny",
+          "opencode-deny-probe*": "deny"
+        }
+      }
+    },
+    "explore": {
+      "model": "strix-model-j/model-j-agent-strix",
+      "description": "Fast read-only repository discovery subagent. Primary agents should invoke this proactively for broad or uncertain multi-file discovery before spending their own context on repeated read, glob, grep, or list calls. Return concise file and symbol evidence, relevant line references, findings, and unresolved questions; never edit.",
+      "permission": {
+        "edit": "deny",
+        "bash": "deny"
+      },
+      "tools": {
+        "bash": false,
+        "edit": false,
+        "write": false,
+        "apply_patch": false,
+        "patch": false
+      }
+    },
+    "compaction": {
+      "model": "strix-model-j/model-j-agent-strix",
+      "permission": {
+        "*": "allow"
+      }
+    },
+    "summary": {
+      "model": "strix-model-j/model-j-agent-strix",
+      "permission": {
+        "*": "allow"
+      }
+    },
+    "title": {
+      "model": "strix-model-j/model-j-agent-strix",
+      "steps": 2,
+      "permission": {
+        "*": "allow"
+      }
+    },
+    "vibe": {
+      "mode": "primary",
+      "model": "box/14. Model-E-27B (Q5_K_M)",
+      "description": "Autonomous full-access implementation agent. Execute requested work end-to-end, including appropriate validation, and report the outcome.",
+      "permission": {
+        "*": "allow",
+        "bash": {
+          "*": "allow",
+          "git push*": "ask",
+          "sudo *": "ask",
+          "* /etc/*": "ask",
+          "* /example/*": "ask",
+          "* ~/.config/*": "ask",
+          "* --no-verify*": "ask",
+          "* /example/tools/*": "allow",
+          "rm -rf /": "deny",
+          "rm -rf / *": "deny",
+          "rm -rf ~": "deny",
+          "rm -rf ~/": "deny",
+          "sudo rm -rf *": "deny",
+          "mkfs*": "deny",
+          "git push --force origin main*": "deny",
+          "git push --force origin master*": "deny",
+          "git push -f origin main*": "deny",
+          "git push -f origin master*": "deny",
+          "opencode-deny-probe*": "deny"
+        }
+      }
+    },
+    "review": {
+      "mode": "subagent",
+      "model": "strix-model-j/model-j-agent-strix",
+      "description": "Read-only code reviewer. Identify concrete correctness, safety, and maintainability issues with file and line evidence. Do not edit files, run shell commands, commit, or push.",
+      "permission": {
+        "edit": "deny",
+        "bash": "deny"
+      },
+      "tools": {
+        "bash": false,
+        "edit": false,
+        "write": false,
+        "apply_patch": false,
+        "patch": false
+      }
+    },
+    "scout": {
+      "mode": "primary",
+      "model": "strix-model-j/model-j-agent-strix",
+      "description": "Read-only implementation planner. Inspect the relevant code, identify the smallest safe vertical slice, list risks and acceptance checks, then stop before edits.",
+      "permission": {
+        "edit": "deny",
+        "bash": "deny"
+      },
+      "tools": {
+        "bash": false,
+        "edit": false,
+        "write": false,
+        "apply_patch": false,
+        "patch": false
+      }
+    },
+    "build": {
+      "model": "box/14. Model-E-27B (Q5_K_M)",
+      "permission": {
+        "*": "allow",
+        "bash": {
+          "*": "allow",
+          "git push*": "ask",
+          "sudo *": "ask",
+          "* /etc/*": "ask",
+          "* /example/*": "ask",
+          "* ~/.config/*": "ask",
+          "* --no-verify*": "ask",
+          "* /example/tools/*": "allow",
+          "rm -rf /": "deny",
+          "rm -rf / *": "deny",
+          "rm -rf ~": "deny",
+          "rm -rf ~/": "deny",
+          "sudo rm -rf *": "deny",
+          "mkfs*": "deny",
+          "git push --force origin main*": "deny",
+          "git push --force origin master*": "deny",
+          "git push -f origin main*": "deny",
+          "git push -f origin master*": "deny",
+          "opencode-deny-probe*": "deny"
+        }
+      }
+    },
+    "plan": {
+      "model": "box/14. Model-E-27B (Q5_K_M)",
+      "permission": {
+        "*": "allow",
+        "bash": {
+          "*": "allow",
+          "git push*": "ask",
+          "sudo *": "ask",
+          "* /etc/*": "ask",
+          "* /example/*": "ask",
+          "* ~/.config/*": "ask",
+          "* --no-verify*": "ask",
+          "* /example/tools/*": "allow",
+          "rm -rf /": "deny",
+          "rm -rf / *": "deny",
+          "rm -rf ~": "deny",
+          "rm -rf ~/": "deny",
+          "sudo rm -rf *": "deny",
+          "mkfs*": "deny",
+          "git push --force origin main*": "deny",
+          "git push --force origin master*": "deny",
+          "git push -f origin main*": "deny",
+          "git push -f origin master*": "deny",
+          "opencode-deny-probe*": "deny"
+        }
+      }
+    },
+    "vision": {
+      "mode": "subagent",
+      "model": "strix-model-j/model-j-agent-strix",
+      "description": "Read-only visual inspector for screenshots, images, UI layout and visible text. Use vision_inspect for pasted attachments; use this agent directly only when the image has a real local path. Return precise observations and uncertainty.",
+      "permission": {
+        "edit": "deny",
+        "bash": "deny"
+      },
+      "tools": {
+        "bash": false,
+        "edit": false,
+        "write": false,
+        "apply_patch": false,
+        "patch": false
+      }
+    }
+  },
+  "compaction": {
+    "auto": true,
+    "prune": true,
+    "tail_turns": 4,
+    "preserve_recent_tokens": 16384,
+    "reserved": 20480
+  },
+  "permission": {
+    "*": "allow"
+  },
+  "lsp": {
+    "typescript": {
+      "command": [
+        "typescript-language-server",
+        "--stdio"
+      ],
+      "extensions": [
+        ".ts",
+        ".tsx",
+        ".js",
+        ".jsx",
+        ".mjs",
+        ".cjs",
+        ".mts",
+        ".cts"
+      ]
+    },
+    "python": {
+      "command": [
+        "basedpyright-langserver",
+        "--stdio"
+      ],
+      "extensions": [
+        ".py",
+        ".pyi"
+      ]
+    }
+  },
+  "formatter": {
+    "ruff": {
+      "command": [
+        "ruff",
+        "format",
+        "$FILE"
+      ],
+      "extensions": [
+        ".py",
+        ".pyi"
+      ]
+    },
+    "shfmt": {
+      "command": [
+        "shfmt",
+        "-w",
+        "-i",
+        "2",
+        "$FILE"
+      ],
+      "extensions": [
+        ".sh",
+        ".bash"
+      ]
+    }
+  }
+}
