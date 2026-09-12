@@ -232,15 +232,15 @@
         }
       }
     },
-    "strix-model-j": {
+    "strix-model-h": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "Strix Model-J (agent)",
+      "name": "Strix Model-H (agent)",
       "options": {
         "baseURL": "https://coding.invalid/v1"
       },
       "models": {
-        "model-j-agent-strix": {
-          "name": "Model-J",
+        "model-h-agent-strix": {
+          "name": "Model-H",
           "limit": {
             "context": 131072,
             "output": 20408
@@ -294,10 +294,10 @@
     }
   },
   "model": "box/14. Model-E-27B (Q5_K_M)",
-  "small_model": "strix-model-j/model-j-agent-strix",
+  "small_model": "strix-model-h/model-h-agent-strix",
   "agent": {
     "general": {
-      "model": "strix-model-j/model-j-agent-strix",
+      "model": "strix-model-h/model-h-agent-strix",
       "permission": {
         "*": "allow",
         "bash": {
@@ -324,7 +324,7 @@
       }
     },
     "explore": {
-      "model": "strix-model-j/model-j-agent-strix",
+      "model": "strix-model-h/model-h-agent-strix",
       "description": "Fast read-only repository discovery subagent. Primary agents should invoke this proactively for broad or uncertain multi-file discovery before spending their own context on repeated read, glob, grep, or list calls. Return concise file and symbol evidence, relevant line references, findings, and unresolved questions; never edit.",
       "permission": {
         "edit": "deny",
@@ -339,19 +339,19 @@
       }
     },
     "compaction": {
-      "model": "strix-model-j/model-j-agent-strix",
+      "model": "strix-model-h/model-h-agent-strix",
       "permission": {
         "*": "allow"
       }
     },
     "summary": {
-      "model": "strix-model-j/model-j-agent-strix",
+      "model": "strix-model-h/model-h-agent-strix",
       "permission": {
         "*": "allow"
       }
     },
     "title": {
-      "model": "strix-model-j/model-j-agent-strix",
+      "model": "strix-model-h/model-h-agent-strix",
       "steps": 2,
       "permission": {
         "*": "allow"
@@ -388,7 +388,7 @@
     },
     "review": {
       "mode": "subagent",
-      "model": "strix-model-j/model-j-agent-strix",
+      "model": "strix-model-h/model-h-agent-strix",
       "description": "Read-only code reviewer. Identify concrete correctness, safety, and maintainability issues with file and line evidence. Do not edit files, run shell commands, commit, or push.",
       "permission": {
         "edit": "deny",
@@ -404,7 +404,7 @@
     },
     "scout": {
       "mode": "primary",
-      "model": "strix-model-j/model-j-agent-strix",
+      "model": "strix-model-h/model-h-agent-strix",
       "description": "Read-only implementation planner. Inspect the relevant code, identify the smallest safe vertical slice, list risks and acceptance checks, then stop before edits.",
       "permission": {
         "edit": "deny",
@@ -474,7 +474,7 @@
     },
     "vision": {
       "mode": "subagent",
-      "model": "strix-model-j/model-j-agent-strix",
+      "model": "strix-model-h/model-h-agent-strix",
       "description": "Read-only visual inspector for screenshots, images, UI layout and visible text. Use vision_inspect for pasted attachments; use this agent directly only when the image has a real local path. Return precise observations and uncertainty.",
       "permission": {
         "edit": "deny",
