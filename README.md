@@ -1,28 +1,16 @@
-<div align="center">
-
 # Local LLM inference notes
 
-**Measurements, failed upgrades, and the tools I use to check them**
+Twenty engineering investigations into running models on two AMD workstations.  Each records a specific change, the workload used to judge it, and whether the result held up under a matched comparison.
 
-20 notes · 2 machines · 5 tools · MIT licence
+[Measurement method](METHOD.md) · [Investigation index](#investigations) · [Portable tools](tools/README.md) · [Dated setup](CURRENT.md)
+
+- [Fixing a stale performance reference](notes/05-the-control-that-killed-a-false-claim.md).  The smaller KV cache saved memory.  The apparent decode gain fell inside the experiment's tolerance once the reference was matched.
+- [Checking a replacement embedding model](notes/18-a-passing-embedding-suite-that-could-not-replace-the-index.md).  All 48 ranking cases passed.  The embeddings still failed compatibility with the stored vectors and consumer.
+- [Recording a failed qualification after deployment](notes/20-serving-is-not-qualification.md).  The later full suite surfaced failures beyond the waived safety score.  The note records the deployment decision and restoration separately.
+
+The earlier investigations use a single 24 GB Radeon card.  [The dated setup](CURRENT.md) records the later two-machine configuration and the specific qualifications and waivers attached to it.
 
 [![CI](https://github.com/Danielkgr/local-llm-inference-notes/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Danielkgr/local-llm-inference-notes/actions/workflows/ci.yml)
-
-</div>
-
----
-
-## About
-
-I run local language models for coding, chat, and document work.  This
-repository records what I changed, what I measured, and why I kept or rejected
-each change.  It also records the times my measurement was wrong.
-
-The early notes cover a single 24 GB Radeon card.  The setup now spans two
-machines, Box and Strix, with different memory limits and workloads.  I
-reviewed the [current setup](CURRENT.md) on 7 November 2026 and updated it on
-16 November, after I replaced Box's graphics cards.  Each older note
-describes the conditions at the time of its investigation.
 
 ## Where to start
 
