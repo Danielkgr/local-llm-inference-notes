@@ -1,0 +1,260 @@
+{
+  "date": "2026-12-20",
+  "purpose": "Read-only review. Source IDs beginning with B refer to Box and S to Strix. A digest identifies a private record as reviewed. It does not make the underlying run reproducible.",
+  "hardware": {
+    "Box": {
+      "cpu": "Core i5-14600KF",
+      "ram_gb": 96,
+      "gpu": "Radeon AI PRO R9700",
+      "vram_gb_per_card": 32,
+      "pcie4_host_lanes": [
+        16,
+        4
+      ],
+      "power_limit_w_per_card": 330,
+      "model_configurations": 14,
+      "additional_selectors": 1
+    },
+    "Strix": {
+      "cpu": "Ryzen AI Max+ 395",
+      "shared_ram_gb": 64,
+      "gpu": "Radeon 8060S",
+      "fixed_graphics_gib": 2,
+      "sessions": [
+        {
+          "count": 3,
+          "context_each": 262144
+        },
+        {
+          "count": 1,
+          "context_each": 131072
+        }
+      ],
+      "simultaneous_engines": false
+    }
+  },
+  "measurements": {
+    "muse": {
+      "sources": [
+        "B09",
+        "B10",
+        "B11"
+      ],
+      "precision": "IQ4R",
+      "repeats_each": 1,
+      "prompt_tokens": 94901,
+      "cards": [
+        1,
+        2
+      ],
+      "prompt_seconds": [
+        43.5,
+        66.08
+      ],
+      "task_seconds": [
+        62.05,
+        78.94
+      ],
+      "pooled_tokens_per_second": [
+        56.04,
+        77.62
+      ],
+      "separate_fidelity_test": {
+        "positions": 21646,
+        "bf16_top1_agreement_percent": {
+          "IQ8R": 97.67,
+          "IQ4R": 91.36
+        }
+      }
+    },
+    "nano_strix": {
+      "sources": [
+        "S08"
+      ],
+      "prose_chunks": 24,
+      "code_chunks": 16,
+      "tokens_per_chunk": 512,
+      "projections": [
+        {
+          "up": "Q3_K",
+          "down": "Q3_K",
+          "gb": 44.5,
+          "prose_kl": 0.0758,
+          "prose_agreement_percent": 89.6,
+          "code_kl": 0.0586,
+          "code_agreement_percent": 94
+        },
+        {
+          "up": "Q3_K",
+          "down": "MXFP4",
+          "gb": 49.2,
+          "prose_kl": 0.0638,
+          "prose_agreement_percent": 90.4,
+          "code_kl": null,
+          "code_agreement_percent": null
+        },
+        {
+          "up": "MXFP4",
+          "down": "Q3_K",
+          "gb": 49.2,
+          "prose_kl": 0.0165,
+          "prose_agreement_percent": 94.7,
+          "code_kl": 0.0154,
+          "code_agreement_percent": 96.9
+        }
+      ]
+    },
+    "scheduler": {
+      "sources": [
+        "S04",
+        "S05",
+        "S06",
+        "S07"
+      ],
+      "order": [
+        "reference",
+        "candidate"
+      ],
+      "cold_first_token_s": [
+        150.2326560329966,
+        168.61673063100898
+      ],
+      "serial_decode_tokens_s": [
+        134.96459390532056,
+        117.20943371149899
+      ],
+      "waived": [
+        "cold_first_token_s",
+        "serial_decode_tokens_s"
+      ]
+    },
+    "nano_strix_suite": {
+      "sources": [
+        "S09"
+      ],
+      "overall": "INCOMPLETE",
+      "failed": [
+        "three-stream cancellation"
+      ],
+      "speed": "NOT_COMPARABLE",
+      "retrieval": {
+        "requests": 1,
+        "prompt_tokens": 116747,
+        "positions_percent": [
+          10,
+          50,
+          90
+        ],
+        "found": 3
+      },
+      "restored": true,
+      "promoted": false
+    }
+  },
+  "sources": {
+    "B01": {
+      "topic": "Engine and draft upgrade",
+      "sha256": "19e2f9a5440c245a7f4f97220f643a69d539a7569e7476c66795a6fea3af2b0c"
+    },
+    "B02": {
+      "topic": "DeepSeek workflow comparison",
+      "sha256": "2f1317adced2e450a37f57f1d5ec3290c780c0a90664fbf3f9bc515f817f79c2"
+    },
+    "B03": {
+      "topic": "DeepSeek vision and changeover",
+      "sha256": "2d9b452dfb177edf49b7ac38e489ee8fa97713f4c52b0099c27322508d1703eb"
+    },
+    "B04": {
+      "topic": "CPU search integration",
+      "sha256": "39211dafddca435ac65166322b21d54ba1abb4d4ac4150eed68465e627d783d5"
+    },
+    "B05": {
+      "topic": "Stream concurrency",
+      "sha256": "719e2db7be2103042f0c722678eff2aafe2d94d4a296b430c5fdb6505fe6a2d9"
+    },
+    "B06": {
+      "topic": "Cross-host worker routing",
+      "sha256": "316035a61d459f318a842e2321d25d4d67d087b3f7c376c04785a92bd64ddbab"
+    },
+    "B07": {
+      "topic": "Nano and Muse trials",
+      "sha256": "f2439d68952eb4e65a5e1cbd35534bf434533f3cc1eff0ab32904506b58ec8d7"
+    },
+    "B08": {
+      "topic": "Nano retrieval review",
+      "sha256": "1d308b958f379332aa28c850b681e63d214aa685b1ab2e75e1fbdcb748de9f49"
+    },
+    "B09": {
+      "topic": "Muse and Nano comparison",
+      "sha256": "70021ed74a6fd44867b2542a0e56c557cde3aabac0278510e9bdb1f4ce5757cf"
+    },
+    "B10": {
+      "topic": "Muse precision",
+      "sha256": "2836c7f48e78e6f8b4458c09541673f981fc3d579b2cf1a3f3723bd4bf6edb7c"
+    },
+    "B11": {
+      "topic": "Muse placement",
+      "sha256": "1cbdfc053fcb1367b538389a23d0001480f854f9fe7fcf470ab6f56b71ab5ca0"
+    },
+    "B12": {
+      "topic": "Muse placement change",
+      "sha256": "3406b9a4223161a2d48647b1d9be849272d58ecae6531e60b36fa16929f13b75"
+    },
+    "B13": {
+      "topic": "Capacity recovery",
+      "sha256": "91a854e639305ab6e40c2c3e08fa2cb153d01aa228a9e791336e9acfbddb6a77"
+    },
+    "B14": {
+      "topic": "Router and image checks",
+      "sha256": "49f2709c91c44b1b82613091e17b8d8e43aacffe3bb98afdf0aafb5ad59237d6"
+    },
+    "B15": {
+      "topic": "Measured engine histories",
+      "sha256": "c6ca38284f5c80224bdcf13e7484ffacef68d7ef70bc5c1eb518ab178f4d8ec9"
+    },
+    "B16": {
+      "topic": "Acceptance rules",
+      "sha256": "b5c4303fe5cb100aceb9c7e7791a02e301599cdf105b585cd041d3203805a5ed"
+    },
+    "S01": {
+      "topic": "OCR and retrieval trials",
+      "sha256": "1b72566da40e6e817ab405ab26f71650d7361f5686a7a9a28d20a1594b5609b5"
+    },
+    "S02": {
+      "topic": "Coding model change",
+      "sha256": "d32bd68d3cc98911d5d695aa41bfd318d4c8d078f71a1bebe752273a07e7cddb"
+    },
+    "S03": {
+      "topic": "Draft update",
+      "sha256": "ca9c48c074508b3e60e0a1281eccb5fe0656513bcfbc840bdfd675c09b9cd2b8"
+    },
+    "S04": {
+      "topic": "Mixed traffic test",
+      "sha256": "ebe852fc760fff66d3c6dd69e5bd50b7897a32824c07fc412ee03d00559681ec"
+    },
+    "S05": {
+      "topic": "Serial traffic test",
+      "sha256": "0c93aa867eee7ec454afecc439fec29f16a7210323d28ee631c1ef768a8a203f"
+    },
+    "S06": {
+      "topic": "Scheduler exceptions",
+      "sha256": "b4085bb9fc52c79ef8f43203e47d968cad9fd98e37909a7fb4ea59036e1acc93"
+    },
+    "S07": {
+      "topic": "Scheduler change",
+      "sha256": "abc5616ba7c0aaf72d14ae8948ce58f9bc68bf6f978721da655fb9bca6723511"
+    },
+    "S08": {
+      "topic": "Weight selection and model swaps",
+      "sha256": "b75beda118c46ec1e2f96c00b511c088113fb467e64bf708a77e8f33bbe3b712"
+    },
+    "S09": {
+      "topic": "Single-session evaluation",
+      "sha256": "2a16c9768d3e73a35d7322e2a5b5ab0fc3feca8f1b4011d4cdec00d2642079f9"
+    },
+    "S10": {
+      "topic": "Acceptance rules",
+      "sha256": "b5c4303fe5cb100aceb9c7e7791a02e301599cdf105b585cd041d3203805a5ed"
+    }
+  }
+}

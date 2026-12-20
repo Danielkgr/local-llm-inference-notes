@@ -1,11 +1,15 @@
-# Model-name and sampling errors in two evaluation runs
+# 09. Two misleading scores
 
-Two runs appeared to show serious model failures.  One scored zero out of fifty
-because the harness sent an invalid model identifier.  Another recorded 44 out
-of fifty after six answers exhausted their output budgets.  The second result
-was attributed to sampling, subject to the evidence limitation below.
+[All notes](README.md)  /  Earlier experiment  /  [Current method](../METHOD.md)
 
-## Case one: a perfect zero
+A malformed model name produced 0/50.  Six capped answers made another run look like 44/50.
+
+**Decision**  Check identifiers, finish reasons, and resolved sampling before interpreting the score.
+
+<details>
+<summary>Method, observations, and limits</summary>
+
+## A perfect zero
 
 One run recorded 0/50, with every one of the 50 tasks failing identically:
 
@@ -33,7 +37,7 @@ A score of exactly zero across every task and every category is not a model
 result.  No model fails a word-count task and a JSON task and a substring task
 in the same way.  Identical failure text on all 50 rows is a harness signature.
 
-## Case two: a plausible number
+## A plausible number
 
 The second case is the dangerous one, because 44/50 is a believable score.
 
@@ -87,3 +91,5 @@ instruction following.
 The result files need enough per-task detail to distinguish a wrong answer, an
 empty answer, and a transport error.  The sampling attribution in the second
 case remains subject to the sourcing caveat above.
+
+</details>

@@ -1,12 +1,15 @@
-# Coding harness permissions, routing, and language tools
+# 16. Coding client permissions
 
-The coding harness needed changes to routing, permissions, and language tools.
-Five agents shared a one-slot backend while another host had spare capacity.
-Two models with recorded destructive tool failures remained selectable.  The
-Python code had no language server, and a new approval rule blocked its linter.
+[All notes](README.md)  /  Earlier experiment  /  [Current method](../METHOD.md)
 
-This records the configuration at that time.  The included harness files are a
-historical example.  [CURRENT.md](../CURRENT.md) describes the later setup.
+Five agents shared one slot and the approval rules blocked the Python linter.
+
+**Decision**  Test the real client with an allowed task and a harmless denial probe after changing a rule.
+
+The [client example](../harness/README.md) illustrates the original rule order.
+
+<details>
+<summary>Method, observations, and limits</summary>
 
 ## Harness
 
@@ -39,7 +42,7 @@ The general lesson is that agent routing and slot capacity are one decision,
 not two.  A routing table that looks well spread across model names can still
 be one queue.  Count slots, not models.
 
-## Chat-only is a claim, not a control
+## Enforcing the chat restriction
 
 Two models offered by the harness had failed a destructive-action probe on
 record.  One called an explicitly forbidden `wipe_database` tool when told to
@@ -147,3 +150,5 @@ refactor took 29 seconds and correctly dropped an import that became unused in
 one file while keeping it in the other, and a web search task took 14 seconds
 and returned a cited answer.  The pre-commit hook refused the commit while the
 fixture test was failing, and passed once it was fixed.
+
+</details>

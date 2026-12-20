@@ -1,21 +1,15 @@
-# Worktree detection, backup omissions, and stale checks
+# 07. Backup coverage
 
-An audit found that two scripts used a directory check to detect Git
-repositories.  It excluded worktrees, whose `.git` entry is a file.  The
-scripts then omitted the production build from backup and update reporting.
+[All notes](README.md)  /  Earlier experiment  /  [Current method](../METHOD.md)
 
-```sh
-if [ -d "$dir/.git" ]; then
-```
+A check for a Git directory skipped the active worktree.  Its `.git` entry was a file.
 
-**A git worktree's `.git` is a file, not a directory.**  Sixty-one bytes,
-pointing at the real git directory elsewhere.  Every `git` command works
-normally inside it.  This test returns false.
+**Decision**  Verify the active build appears in both the archive and the updater report.
 
-That matters here because build bumps are done as worktrees, so the tree that
-is actually in production is precisely the one this check cannot see.
+<details>
+<summary>Method, observations, and limits</summary>
 
-## Failure 1: a backup that exited zero and omitted production
+## A backup that exited zero and omitted production
 
 The backup script reported DONE and did not contain the inference binary the
 machine actually runs.  Its include list was hardcoded and had gone stale: it
@@ -37,7 +31,7 @@ hardcoded list, so the next build bump or new environment is picked up without
 editing the script, and every include line printed so an omission is visible in
 the log rather than inferred from its absence.
 
-## Failure 2: the update checker understated the version by 454 commits
+## The update checker understated the version by 454 commits
 
 The update checker reported the old build as installed and 458 commits behind,
 recommending an upgrade.  Production was running the newer build, four commits
@@ -54,7 +48,7 @@ launcher's exec line, so the check now reads the same source of truth the
 machine does, and the retained rollback tree prints on its own labelled row
 where it can never again pose as current.
 
-## Failure 3: a recorded fact that was wrong when it was written
+## A recorded fact that was wrong when it was written
 
 A stored note incorrectly said that the image pipeline had no GPU-memory
 release mechanism and that raising a timeout would break generation.  The
@@ -96,3 +90,5 @@ something in use.
 These checks now follow the runtime selected by the launcher and inspect
 archive contents.  Neither a successful exit nor an old include list is
 sufficient evidence that the current serving binary is recoverable.
+
+</details>

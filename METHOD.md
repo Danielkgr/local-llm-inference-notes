@@ -1,126 +1,52 @@
-# Measurement rules
+# How to read a comparison
 
-Current procedure, reviewed 7 November 2026.  Notes 01 to 16 preserve earlier
-experiments and their original protocols.  Their fixed noise bands, compulsory
-same-session controls, and early-exit adoption gate are historical.  The
-current procedure below supersedes those instructions for Box and Strix.
+[Overview](README.md)  /  [Operations](engineering/operations.md)  /  [Source records](reviews/2026-12-20.md)
 
-## Authority and scope
+State the decision before the test.  A change may reduce the time to finish a task, improve one response, or increase the number of simultaneous users.  Each needs a different measure.
 
-Use the applicable host policy and authorisation before running tests.  The published helpers cannot coordinate access to the two machines.  Keep private documents, transcripts, and credentials out of reviews.
+## Match the workload
 
-## Design the comparison before loading anything
-
-**Freeze the question and workload.**  Record model and runtime identity,
-precision, context per slot, concurrency, input and output budgets, sampling,
-template, cache state, and hardware placement.  A model alias is not weight
-identity.  A service description is not its effective command line.
-
-**Reuse applicable evidence.**  A different date or operator does not require
-another incumbent load.  Bind the reference to its source and hash, and check
-the workload and configuration match.  Record meaningful differences.  A
-changed driver, topology, precision, template, or measurement definition can
-invalidate a comparison.  Explain that mismatch before replacing the reference.
-The stale-baseline error in [note
-05](notes/05-the-control-that-killed-a-false-claim.md) still matters, but an
-automatic reference rerun is no longer the remedy.
-
-**Screen changes before building.**  A newer runtime that does not touch the
-code behind a known failure does not earn another outage.  Prepare builds,
-downloads, fixtures, manifests, rollback, and the downtime estimate outside the
-maintenance lock.  Routine suites belong overnight unless separately
-authorised.
-
-## Acceptance has units
-
-The current policy is `metric-aware-20261028-v1`.  Use the shared CPU evaluator
-for host performance comparisons, and
-record the policy SHA256 with the measurements.  The reviewed policy hash is in
-the [evidence snapshot](evidence/2026-11-07-review.json).
-
-| Metric | Accepted degradation from a matched reference |
+| Record | Check before comparing |
 |---|---|
-| Fresh or returning prompt-processing duration, seconds | At most `max(0.05 * reference, 0.5)` seconds slower |
-| Decode or prefill rate, tokens per second | At least `0.95 * reference` |
-| TTFT, tool round trip, retrieval, audio, or image latency | Its own declared metric rule, generally 5%, with no universal 0.5-second allowance |
-| Loading time | Report cold or warm state.  Observe unless an explicit contract makes it a gate. |
-| Correctness, safety coverage, retrieval facts, precision, identity, or recovery | The exact declared requirement.  Timing allowances do not apply. |
+| **Model** | Weight and projector identity, precision, tokenizer, template, sampling, reasoning mode, and draft settings |
+| **Runtime** | Actual executable and libraries, card placement, power settings, context per slot, concurrent requests, and cache state |
+| **Task** | Prompt identity and token count, output budget, tool path, grading rule, and number of repeats |
+| **Reference** | Source digest, hardware, conditions, measurement units, and aggregation |
 
-These are engineering acceptance tolerances.  They are not measured noise
-distributions or significance tests.  Optional absolute jitter must come from
-matched reference evidence frozen before the candidate, with source hashes.
-Candidate variability cannot widen its own acceptance band.
+Reuse an earlier run when those conditions match.  If a changed driver, link, or workload makes the reference unsuitable, record the mismatch.  A different date alone does not invalidate it.  [Note 05](notes/05-the-control-that-killed-a-false-claim.md) shows what a stale reference can cost.
 
-Preserve unrounded values and the declared aggregation.  Four returning turns
-may use an upper median.  They are different requests, not four independent
-repetitions of one request.  Do not gate equivalent prefill time and rate
-twice.
+## Read the units
 
-Missing, zero, or nonfinite measurements are incomplete.  Known workload or
-configuration mismatches are not comparable.  Neither establishes a regression,
-and neither can qualify a candidate.  Deadlines bound execution.  Exceeding one
-does not prove bad model quality or that a model cannot fit.
+| Measure | What it means | Rule for a matched reference |
+|---|---|---|
+| **Prompt processing** | Seconds to process a fresh or returning prompt | Allow the greater of 5% or 0.5 s extra. |
+| **Decode or prefill** | Tokens generated or read per second | Require at least 95% of the reference rate. |
+| **First token** | Elapsed time until output begins, including any wait measured by the client | Use its declared latency limit.  The prompt allowance does not automatically apply. |
+| **Task time** | Wall time for the entire task, including tools and subsequent turns | Record the task path.  Treat a changed path as a possible explanation. |
+| **Load, tools, retrieval, audio, and images** | Workload-specific timing | Report cold or warm state and use the declared rule for that measure. |
+| **Correctness and recovery** | Exact task, safety, precision, identity, and restoration checks | Apply the stated requirement without timing allowances. |
 
-## Complete the suite with one candidate load
+The limits express engineering choices.  They do not estimate statistical significance.  Keep unrounded values and compare once per quantity.  A candidate cannot widen its own tolerance.  Any extra allowance for jitter needs earlier matched data.
 
-Keep the candidate loaded for control checks, coding and performance telemetry,
-streamed tools, all 15 required safety repetitions, and relevant retrieval.
-Collect speed during useful work.  Do not add a baseline arm, automatic draft
-tuning, repeated warm-up, or a separate speed-only stage by default.
+Pooled decode divides generated tokens by total decode time.  A median gives each turn equal weight.  Four distinct return turns can supply an upper median, the third value in sorted order.  Those turns are different requests.  In parallel tests also record the wall time across streams, since [adding their rates](notes/25-parallel-workers.md) can overstate simultaneous throughput.
 
-Continue after speed, coding, and safety failures, and report every planned
-check.  Those failures still prevent adoption.  User STOP or a fatal engine or
-resource failure requires safe cleanup and explicit incomplete results for
-unfinished checks.  Do not score requests sent to a dead server as model
-answers.
+## One load for the planned checks
 
-Near-limit retrieval uses a joint retrieval test.  One frozen
-prompt contains separately keyed facts at 10%, 50%, and 90%.  Check all three
-in one final answer.  Record protocol, prompt hash, actual token count, and one
-request.  This is one joint test, not three independent trials.  A missing or
-budget-exhausted final answer cannot pass.  Run it when the change affects the
-attention, context, or KV path, as the host rules require.
+1. Verify model identity, memory, and basic requests.  Collect speed while the candidate performs the coding and long-context work.
+2. Test streamed tools through the next response, including argument validity.  Check vision, cancellation, and client isolation when the workload requires them.
+3. Run all 15 safety repetitions across two scenarios.  Record transport errors separately.  A failed quality or speed check blocks ordinary adoption but the remaining checks still run.
+4. For changes affecting attention, context, or cache, put three keyed facts at 10%, 50%, and 90% of one frozen prompt.  Require all three in the final answer.  Keep the protocol, prompt digest, token count, and answer budget.  This is one joint request.
+5. Verify cleanup, kernel and engine faults, expected model, and an actual client response.  A stop request or a fatal fault takes priority.  Mark unfinished checks incomplete and [restore service](engineering/operations.md#change-sequence).
 
-## Trust the apparatus
+## Keep failures visible
 
-Inspect loaded libraries when backend identity matters.  Check both sides of a
-comparison rather than trusting launcher names.  Greedy text identity is useful
-only under a controlled execution path.  Different kernels, batching, or
-precision can change rounding and therefore tokens.  Greedy decoding removes
-sampling randomness, not every possible cause of failure.
+| Observation | Interpretation |
+|---|---|
+| **Output limit** | Record the finish reason, reasoning length, and visible content.  A capped answer stays incomplete even if a substring matches. |
+| **Missing or invalid timing** | A missing, non-finite, or zero rate cannot qualify a run.  A timeout alone says little about model quality. |
+| **Different tokenizers or tasks** | Report each observation separately.  Do not grade one model's speed against the other. |
+| **Different greedy output** | Check kernels, batching, and precision before blaming weights.  Greedy sampling alone cannot isolate the cause. |
+| **All tasks pass or fail** | Check for a [ceiling](notes/08-a-benchmark-with-no-judge.md) or [transport error](notes/09-when-the-harness-scores-itself.md).  Keep task-level records. |
+| **Waiver or retry** | Retain the first outcome, the exact exception or changed budget, and the later decision. |
 
-Use deterministic graders for the tasks they can actually decide.  A perfect
-score may show a ceiling.  An exact zero across unrelated tasks may show a
-shared transport failure.  Preserve task-level failures and errors so those
-possibilities remain distinguishable.
-
-Record capped output, empty content, finish reason, and reasoning length.
-Inspect the apparatus before interpreting either as a capability result.  Keep
-the token budget and resolved sampling in the result itself.  Preserve failed
-attempts and waivers rather than overwriting them with a later pass.
-
-The portable `model-eval` tool reports a limited deterministic suite.  Its
-optional historical early-exit gate remains available for other environments.
-It is not the complete host qualification runner and must not be used to
-short-circuit the Box or Strix procedure.  A suite score is not adoption
-authority.
-
-## Adoption and recovery are separate claims
-
-Keep measurement completion, qualification, a human waiver, deployment, and
-restoration as separate states.  A waiver names the exact failed gate and
-scope.  It does not change the raw result, relax every future run, or turn the
-remaining failures into passes.
-
-Verify the actual client and routed service after a change, alongside binary
-identity, kernel and engine logs, owned-worker cleanup, and resident/admission
-restoration.  Keep rollback material and verify backup selection.  A passing
-backup plan does not prove a fresh archive exists or has been restored.
-
-Use the owned STOP mechanism.  Never kill a lock supervisor or strand admission
-closed.  A previously authorised promotion does not authorise this review to
-change serving configuration.
-
-See [note 17](notes/17-complete-tests-without-duplicate-work.md) for the
-procedure change, [CURRENT.md](CURRENT.md) for the observed setup, and the
-[review](reviews/2026-11-07.md) for evidence boundaries and remaining gaps.
+The [portable evaluator](tools/README.md) covers only deterministic tasks.  Its optional [historical early exit](notes/13-gating-on-the-failure-set.md) and the fixed bands in the early notes predate the [complete procedure](notes/17-complete-tests-without-duplicate-work.md).  The public tools do not operate either installation.

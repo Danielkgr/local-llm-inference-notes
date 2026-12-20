@@ -1,12 +1,15 @@
-# Maintaining three local patches
+# 10. Maintaining local patches
 
-Three local patches had different maintenance requirements.  A tensor dtype fix
-merged upstream and became a regression check.  A vision sentinel fix stayed
-local because the model needed to reproduce it had been removed.  A
-request-default patch needed further changes when the client began sending
-resolved server settings back as though the user had chosen them.
+[All notes](README.md)  /  Earlier experiment  /  [Current method](../METHOD.md)
 
-## Patch 1: a property that crashes, and the three conditions it needs
+A tensor type fix merged upstream.  A vision fix and a request-default change still needed local checks.
+
+**Decision**  When upstream takes a fix, replace the reapplication step with a regression test.
+
+<details>
+<summary>Method, observations, and limits</summary>
+
+## A property that crashes, and the three conditions it needs
 
 A GGUF loader node for the image stack defines a `dtype` property on its tensor
 subclass.  For tensor types that torch handles natively it evaluates:
@@ -74,7 +77,7 @@ bug originally is the machine best placed to notice.  The local patch file was
 cut down to its remaining half, with the merge commit recorded in its header
 and an explicit instruction not to re-apply the merged part.
 
-## Patch 2: correct, unsubmitted, and kept anyway
+## Correct, unsubmitted, and kept anyway
 
 The same loader injects a zero sentinel when a state dict lacks a vision tower,
 so that a downstream classifier does not mistake a vision model for a plain
@@ -102,7 +105,7 @@ upstream branch behave identically today.  That supports retaining it as a
 local precaution.  It does not provide a current reproduction for an upstream
 report.
 
-## Patch 3: a predicate that had to be narrowed twice
+## A predicate that had to be narrowed twice
 
 The third patch is a different kind.  A local model-serving application builds
 its load request from browser local storage, so a browser with no saved
@@ -136,3 +139,5 @@ therefore required a review of the predicate as well as the server patch.
 The upstreamed fix is checked after updates.  The vision sentinel change
 remains a local patch without a current reproducer.  The request-default patch
 needs review whenever the client changes the fields it sends.
+
+</details>

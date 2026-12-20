@@ -1,14 +1,15 @@
-# Six rejected engine updates
+# 14. Six engine updates
 
-Six successive engine candidates were measured and rejected as flat or worse on
-the tested workloads.  The detailed comparison below is the sixth candidate.  A
-Mesa update and kernel update were also considered during the period.
+[All notes](README.md)  /  Earlier experiment  /  [Current method](../METHOD.md)
 
-These are historical experiments, using the paired protocol then in force.  The
-current reference-reuse and qualification procedure is in
-[METHOD.md](../METHOD.md).
+Six successive candidates failed to justify replacing the active build.
 
-## The bump
+**Decision**  Keep the reference build and test driver or kernel changes separately.
+
+<details>
+<summary>Method, observations, and limits</summary>
+
+## The sixth update
 
 The candidate was built from an upstream tag 149 tags ahead of the live build,
 in a separate worktree, with the same build recipe, against the same Vulkan
@@ -46,7 +47,7 @@ commit it was built from.  A version flag that returns the same answer for
 every build is not a provenance check, and any harness that relied on one was
 comparing labels rather than binaries.
 
-## The near-miss: retiring an "unused" build
+## Retiring an "unused" build
 
 With the candidate rejected, three staged build trees were sitting on disk and
 the obvious housekeeping is to delete the ones nothing references.
@@ -119,3 +120,5 @@ These were decisions about the tested build, driver, configuration, and
 workload.  They do not establish that later releases should be rejected.  The
 current setup and test procedure are in [CURRENT.md](../CURRENT.md) and
 [METHOD.md](../METHOD.md).
+
+</details>

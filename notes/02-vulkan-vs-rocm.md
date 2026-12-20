@@ -1,11 +1,13 @@
-# Vulkan and ROCm on a 7900 XTX
+# 02. Vulkan and ROCm
 
-Vulkan improved the tested llama.cpp workloads on the 7900 XTX.  Decode on the
-production chat model rose from 92.0 to 148.0 tokens per second.  OCR and one
-CPU-offload configuration initially stayed on ROCm, for the reasons below.
+[All notes](README.md)  /  Earlier experiment  /  [Current method](../METHOD.md)
 
-The follow-up describes the setup at that time.  Box now uses other runtimes,
-including HIP.  See [CURRENT.md](../CURRENT.md).
+Vulkan raised chat decode from 92 to 148 tokens/s on the 7900 XTX.  OCR and one CPU offload setting initially stayed on ROCm.
+
+**Decision**  Test each workload on its own path.  Chat speed did not settle the OCR or CPU offload decision.
+
+<details>
+<summary>Method, observations, and limits</summary>
 
 ## Harness
 
@@ -80,3 +82,5 @@ other instances where comments or verifiers disagreed with the launch path.
 This change concerned language model serving.  The image and training stack
 still used ROCm.  A running training process mapped libraries from `/opt/rocm`.
 The later Box HIP configuration is recorded in [CURRENT.md](../CURRENT.md).
+
+</details>

@@ -1,11 +1,13 @@
-# Investigating a suspect 4-bit quantisation
+# 04. A suspect weight file
 
-A newly published 4-bit quantisation of a 27B model loaded without warnings,
-then repeated a single token.  The immediate question was whether to adjust the
-sampler, correct the template, or replace the file.
+[All notes](README.md)  /  Earlier experiment  /  [Current method](../METHOD.md)
 
-The file was replaced after degeneration persisted under greedy decoding, with
-thinking enabled and disabled, and with the corrected chat template.
+A 4-bit 27B model repeated one token even after a template correction and greedy decoding.
+
+**Decision**  Replacing the file resolved the immediate deployment question.  The symptoms alone could not identify the fault.
+
+<details>
+<summary>Method, observations, and limits</summary>
 
 ## What the greedy check established
 
@@ -52,3 +54,5 @@ published sampler values was the eventual configuration change.
 Roughly a day had gone into sampler and template changes before the suspect
 file was replaced.  The short greedy check would have narrowed the work much
 earlier.  It would not, on its own, have proved the cause.
+
+</details>

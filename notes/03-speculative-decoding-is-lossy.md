@@ -1,8 +1,13 @@
-# N-gram speculative decoding changed the output
+# 03. N-gram speculation
 
-Several n-gram speculative decoding variants improved the reported decode rate
-but changed the output in the controlled greedy comparison.  None were adopted.
-The fastest variant stopped early and omitted content from the reference.
+[All notes](README.md)  /  Earlier experiment  /  [Current method](../METHOD.md)
+
+The fastest setting gained 58% on the counter and returned only 213 of 300 tokens.
+
+**Decision**  Compare complete output as well as speed.  None of the tested changes qualified.
+
+<details>
+<summary>Method, observations, and limits</summary>
 
 ## The check that mattered
 
@@ -41,3 +46,5 @@ The result applies to these n-gram implementations, target configuration, and
 controlled greedy comparison.  It does not establish that speculative decoding
 is inherently lossy.  A cross-backend or different-precision comparison needs
 its own numerical controls.
+
+</details>

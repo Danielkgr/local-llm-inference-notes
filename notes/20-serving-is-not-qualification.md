@@ -1,8 +1,10 @@
-# Strix deployment and later qualification
+# 20. Deployment and qualification
 
-The abliterated Strix model went live before its full suite ran.  The later
-suite, on 6 November 2026, failed several checks.  Only the safety score had a
-waiver.  The controller restored the same deployed model after the run.
+[All notes](README.md)  /  October and November 2026  /  [Current method](../METHOD.md)
+
+The November Strix service passed its initial health checks but failed its later full suite.
+
+**Decision**  Record the exact waiver and verify the restored service separately from the qualification verdict.
 
 ## A health-only cutover
 

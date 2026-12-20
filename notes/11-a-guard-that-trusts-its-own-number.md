@@ -1,9 +1,13 @@
-# A compaction threshold beyond the server limit
+# 11. Context compaction
 
-The client failed at 120,084 tokens without attempting automatic compaction.
-The server allowed 131,072, but the client believed it allowed 262,144 and had
-scheduled compaction at 222,822.  The threshold could not be reached before the
-server rejected the request.
+[All notes](README.md)  /  Earlier experiment  /  [Current method](../METHOD.md)
+
+A client scheduled compaction at 222,822 tokens against a 131,072-token server limit.
+
+**Decision**  Derive the threshold from the effective per-session limit and reserve space for the response.
+
+<details>
+<summary>Method, observations, and limits</summary>
 
 ## How the client came to believe 262,144
 
@@ -82,7 +86,7 @@ The first write-up of this said the mismatch would break compaction.  That was
 wrong, and correcting it is part of the finding: the fault was real, the
 consequence was not yet.
 
-## The fix, in both cases, is to derive rather than declare
+## Deriving the effective limit
 
 The script that enables that provider now queries the server's own properties
 endpoint and asserts that the declared window equals the served `n_ctx`,
@@ -114,3 +118,5 @@ layer.  Reading the global file alone did not establish the active setting.
 The corrected configuration checks the server limit before accepting the client
 declaration.  Workspace overrides also need inspection when the effective
 setting differs from the global file.
+
+</details>

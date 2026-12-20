@@ -1,8 +1,13 @@
-# Output-budget errors across four harnesses
+# 15. Output budgets
 
-Five runs across four harnesses treated an exhausted output budget as evidence
-of a model's capability.  Raising the budget did not prevent recurrence.  The
-last case occurred at 16,000 tokens, the default chosen after earlier failures.
+[All notes](README.md)  /  Earlier experiment  /  [Current method](../METHOD.md)
+
+Four harnesses produced five false capability findings, including one at 16,000 tokens.
+
+**Decision**  Mark capped responses incomplete even when the visible answer looks correct.
+
+<details>
+<summary>Method, observations, and limits</summary>
 
 ## The mechanism
 
@@ -87,3 +92,5 @@ diagnosis, even when a caller still supplied an inadequate budget.
 Empty-response accounting moved into the shared runner so later harnesses
 inherit it.  The token budget, finish reason, and reasoning length remain
 necessary result fields, including when the output is nonempty but truncated.
+
+</details>

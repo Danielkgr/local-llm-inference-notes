@@ -1,12 +1,13 @@
-# ROCm 7.14 evaluation on gfx1100
+# 01. ROCm on the 7900 XTX
 
-ROCm 7.14 was evaluated from a TheRock tarball against the installed 7.2.4
-stack.  It did not provide a material improvement across the tested llama.cpp
-workloads.  The tested PyTorch wheels failed real GPU operations, so they were
-not suitable for the image pipeline.
+[All notes](README.md)  /  Earlier experiment  /  [Current method](../METHOD.md)
 
-This describes that evaluation.  Later HIP and torch configurations are
-recorded in [CURRENT.md](../CURRENT.md).
+The isolated ROCm 7.14 build gave no material llama.cpp gain over 7.2.4.  PyTorch loaded but failed real GPU operations.
+
+**Decision**  Check the loaded libraries, then run the attention operation that the application actually needs.
+
+<details>
+<summary>Method, observations, and limits</summary>
 
 ## Harness
 
@@ -25,7 +26,7 @@ The 7.14 install lived in a disposable sandbox prefix with its own llama.cpp
 build.  The production stack was never modified, and was verified untouched at
 the end of the session.
 
-## Result 1: llama.cpp tier is flat
+## No material llama.cpp gain
 
 | config | metric | 7.2.4 | 7.14 | delta | verdict |
 |---|---|---|---|---|---|
@@ -50,7 +51,7 @@ in 192.  Four-way concurrent decode moved 2.8 per cent, inside its band.  Load
 times were identical and disk-bound.  VRAM high-water differed by 30 to 40 MiB.
 Average power differed by about one watt.
 
-## Result 2: the PyTorch tier is broken, not slow
+## PyTorch failed GPU operations
 
 The TheRock nightly torch wheels for gfx1100 install and pass simple GPU
 operations, then fail on real work.  The production image workflow crashes at
@@ -83,7 +84,7 @@ short operation probe was retained for that purpose.
 The same session also compared Vulkan.  Those results are in [note
 02](02-vulkan-vs-rocm.md).
 
-## Postscript, three weeks later: the prediction held
+## The prediction held
 
 Three weeks later, the Ubuntu LTS upgrade brought a different driver stack.
 
@@ -94,3 +95,5 @@ on these workloads a guarantee about every driver upgrade.  The operation probe
 remained useful for checking a proposed torch replacement.  These were
 historical tests.  Later HIP adoption is described in
 [CURRENT.md](../CURRENT.md).
+
+</details>

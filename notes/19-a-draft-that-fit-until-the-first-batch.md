@@ -1,9 +1,10 @@
-# A draft that fit until the first batch
+# 19. Draft memory and cancellation
 
-Three DFlash attempts ran on Strix on 1 November 2026.  The first two exhausted
-command-submission memory at the production context.  A separately authorised
-smaller-context arm loaded, then aborted during cancellation.  None qualified
-or changed production.
+[All notes](README.md)  /  October and November 2026  /  [Current method](../METHOD.md)
+
+On 1 November, two Strix DFlash attempts exhausted memory.  A smaller context loaded and then crashed on cancellation.
+
+**Decision**  Exercise the first batch and cancel a stream before accepting a new draft configuration.
 
 ## Load success was the wrong boundary
 

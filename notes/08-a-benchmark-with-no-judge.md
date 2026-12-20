@@ -1,10 +1,13 @@
-# A deterministic benchmark and its task ceiling
+# 08. Grading without a model judge
 
-The evaluation suite used deterministic graders and detected useful
-regressions.  Its task selection was less successful.  The original 23-task
-suite reached a perfect score, and the expanded 50-task suite did so again in
-its first reference run.  It could detect some regressions but could not
-measure further improvement above that ceiling.
+[All notes](README.md)  /  Earlier experiment  /  [Current method](../METHOD.md)
+
+Models reached the ceiling on both the 23-task and 50-task suites.
+
+**Decision**  Keep deterministic grading for regression checks.  A perfect score leaves no room to distinguish stronger candidates.
+
+<details>
+<summary>Method, observations, and limits</summary>
 
 ## Why no LLM judge
 
@@ -81,3 +84,5 @@ The suite remains useful for known regressions, but its ceiling limits model
 ranking.  Passing every task does not establish broad capability or
 equivalence.  The portable tool and its scope are described in the [tools
 documentation](../tools/README.md).
+
+</details>

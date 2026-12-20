@@ -1,8 +1,10 @@
-# Passing retrieval cases did not make the vectors compatible
+# 18. Embedding compatibility
 
-On 30 October 2026, llama.cpp b12000 passed all forty-eight of its own
-embedding ranking cases but failed compatibility with the adopted b11868
-vectors and the existing consumer.  It was not adopted.
+[All notes](README.md)  /  October and November 2026  /  [Current method](../METHOD.md)
+
+On 30 October, llama.cpp b12000 passed all 48 ranking cases against its own vectors.  The original index and consumer still rejected the change.
+
+**Decision**  Check new queries against existing vectors before replacing an embedding runtime.
 
 ## Two different claims
 
@@ -43,6 +45,4 @@ A future change could define a new index and migration procedure.  That would
 be a different comparison, with its own corpus, compatibility decision, and
 authorisation.  A cosine close to one does not grant that change implicitly.
 
-The source is the 30 October Strix evaluation, record `Nov-S05`.
-Its hash and the current embedding configuration source are recorded in the
-[review evidence](../evidence/2026-11-07-review.json).
+The [November evidence](../evidence/2026-11-07-review.json) identifies the runtime test as `Nov-S05` and the embedding configuration as `Nov-S26`.

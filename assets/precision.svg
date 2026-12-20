@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 319" width="1024" height="319" role="img" aria-labelledby="title desc">
+  <title id="title">Where to compress Nano</title>
+  <desc id="desc">Using Q3_K for both projections gave 0.0758 divergence. Keeping MXFP4 for the down-projection gave 0.0638. Keeping it for the up-projection gave 0.0165.</desc>
+  <style>
+    text {font-family:"Segoe UI", "Helvetica Neue", Arial, sans-serif; fill:#f2f7ff}
+    .mono {font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+    .a {fill:#77e7f2} .b {fill:#c6afff} .sub {fill:#c5d6ed}
+  </style>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#171932"/><stop offset="1" stop-color="#211740"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="1024" height="319" rx="22" fill="url(#bg)" />
+<text x="36" y="53" text-anchor="start" font-size="32" font-weight="650" class="" >Prose divergence</text>
+<text x="988" y="51" text-anchor="end" font-size="21" font-weight="500" class="b mono" >KL   /   LOWER IS BETTER</text>
+<path d="M326 106v180" stroke="#4b466f" stroke-dasharray="3 5"/>
+<text x="326" y="94" text-anchor="middle" font-size="20" font-weight="500" class="sub mono" >0.00</text>
+<path d="M458 106v180" stroke="#4b466f" stroke-dasharray="3 5"/>
+<text x="458" y="94" text-anchor="middle" font-size="20" font-weight="500" class="sub mono" >0.02</text>
+<path d="M590 106v180" stroke="#4b466f" stroke-dasharray="3 5"/>
+<text x="590" y="94" text-anchor="middle" font-size="20" font-weight="500" class="sub mono" >0.04</text>
+<path d="M722 106v180" stroke="#4b466f" stroke-dasharray="3 5"/>
+<text x="722" y="94" text-anchor="middle" font-size="20" font-weight="500" class="sub mono" >0.06</text>
+<path d="M854 106v180" stroke="#4b466f" stroke-dasharray="3 5"/>
+<text x="854" y="94" text-anchor="middle" font-size="20" font-weight="500" class="sub mono" >0.08</text>
+<text x="36" y="94" text-anchor="start" font-size="20" font-weight="500" class="mono sub" >UP  /  DOWN</text>
+<text x="36" y="148" text-anchor="start" font-size="26" font-weight="600" class="mono sub" >Q3_K  /  Q3_K</text>
+<rect x="326" y="121" width="500.28000000000003" height="34" rx="5" fill="#7d7fba" />
+<text x="844.28" y="148" text-anchor="start" font-size="26" font-weight="650" class="mono" >0.0758</text>
+<text x="36" y="211" text-anchor="start" font-size="26" font-weight="600" class="mono sub" >Q3_K  /  MXFP4</text>
+<rect x="326" y="184" width="421.08" height="34" rx="5" fill="#7d7fba" />
+<text x="765.0799999999999" y="211" text-anchor="start" font-size="26" font-weight="650" class="mono" >0.0638</text>
+<text x="36" y="274" text-anchor="start" font-size="26" font-weight="600" class="mono b" >MXFP4 /  Q3_K</text>
+<rect x="326" y="247" width="108.9" height="34" rx="5" fill="#c6afff" />
+<text x="452.9" y="274" text-anchor="start" font-size="26" font-weight="650" class="mono" >0.0165</text>
+
+</svg>

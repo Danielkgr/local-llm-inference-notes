@@ -1,13 +1,13 @@
-# Planning the operating system migration
+# 06. Operating system migration
 
-The operating system migration had two known risks.  A kernel regression had
-hung image generation, and the new Python version would require the virtual
-environments to be rebuilt.  The machine also held the serving configuration
-and databases.
+[All notes](README.md)  /  Earlier experiment  /  [Current method](../METHOD.md)
 
-I prepared a written decision, rollback, and ordered verification list before
-upgrading.  The upgrade went ahead before the vendor's LTS readiness flag had
-changed.  That was an explicit decision under the plan.
+A staged upgrade resolved the kernel hang and exposed a change in NVMe numbering.
+
+**Decision**  Prepare rollback before the first reboot and use stable storage identifiers.
+
+<details>
+<summary>Method, observations, and limits</summary>
 
 ## Readiness and timing
 
@@ -25,7 +25,7 @@ Separating "the box is ready" from "the world is ready" is what made the
 document useful.  The work could be completed and verified while the decision
 stayed open.
 
-## The trigger is a script, not a memory
+## Scripted readiness checks
 
 The remaining gate was reduced to a single command that checks the vendor's
 release metadata for the supported flag, with an optional weekly timer.  A gate
@@ -67,7 +67,7 @@ The baseline capture carries its own warning: close the desktop application
 whose GPU process perturbs decode measurements.  A baseline taken carelessly is
 worse than no baseline, because it will be trusted later.
 
-## Verification is a list, in order, written in advance
+## Verification order
 
 Eleven steps, sequenced so that failures surface in dependency order: boot and
 driver gates first, then network and remote access, then rebuild environments,
@@ -95,3 +95,5 @@ tested workloads.  The migration result was consistent with that finding.
 One thing the plan did not anticipate: the new release renumbered the NVMe
 devices.  Device names are not stable identifiers across major versions, which
 is the kind of finding that only arrives by doing it.
+
+</details>

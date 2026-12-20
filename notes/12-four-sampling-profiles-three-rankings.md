@@ -1,9 +1,13 @@
-# Sampling profiles and repeatability
+# 12. Sampling profiles
 
-Four sampling profiles were tested three times each on the same fifty-task
-suite.  The rankings changed between repeats.  Three profiles had the same
-mean, and the low-temperature profile's small lead did not justify changing the
-served configuration on this evidence.
+[All notes](README.md)  /  Earlier experiment  /  [Current method](../METHOD.md)
+
+Four profiles changed rank across three repeats.  The small lead did not justify a switch.
+
+**Decision**  Keep the existing settings and compare which tasks changed between runs.
+
+<details>
+<summary>Method, observations, and limits</summary>
 
 ## The design
 
@@ -27,7 +31,7 @@ grader design.  This is the same suite described in [note
 08](08-a-benchmark-with-no-judge.md), run on the hard tier as well as the core
 tier because the core tier ceilings.
 
-## Result: the ranking is not stable
+## The ranking is not stable
 
 | profile | rep 1 | rep 2 | rep 3 | mean | spread |
 |---|---|---|---|---|---|
@@ -98,3 +102,5 @@ its ceiling.
 The served sampling profile stayed unchanged.  These twelve runs support
 reporting the observed spread and per-task failures, but they do not establish
 a permanent ranking or guarantee the same result on another backend or machine.
+
+</details>

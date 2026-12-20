@@ -1,119 +1,82 @@
+<div align="center">
+
 # Local LLM inference notes
 
-Twenty engineering investigations into running models on two AMD workstations.  Each records a specific change, the workload used to judge it, and whether the result held up under a matched comparison.
+### How Box and Strix run local models with dedicated and shared memory
 
-[Measurement method](METHOD.md) · [Investigation index](#investigations) · [Portable tools](tools/README.md) · [Dated setup](CURRENT.md)
+![Two hosts](https://img.shields.io/badge/hosts-2-0969da?style=for-the-badge) ![27 investigations](https://img.shields.io/badge/notes-27-0969da?style=for-the-badge) ![Local inference](https://img.shields.io/badge/inference-local-8250df?style=for-the-badge) ![MIT licence](https://img.shields.io/badge/licence-MIT-57606a?style=for-the-badge)
 
-- [Fixing a stale performance reference](notes/05-the-control-that-killed-a-false-claim.md).  The smaller KV cache saved memory.  The apparent decode gain fell inside the experiment's tolerance once the reference was matched.
-- [Checking a replacement embedding model](notes/18-a-passing-embedding-suite-that-could-not-replace-the-index.md).  All 48 ranking cases passed.  The embeddings still failed compatibility with the stored vectors and consumer.
-- [Recording a failed qualification after deployment](notes/20-serving-is-not-qualification.md).  The later full suite surfaced failures beyond the waived safety score.  The note records the deployment decision and restoration separately.
+</div>
 
-The earlier investigations use a single 24 GB Radeon card.  [The dated setup](CURRENT.md) records the later two-machine configuration and the specific qualifications and waivers attached to it.
+<br>
 
-[![CI](https://github.com/Danielkgr/local-llm-inference-notes/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Danielkgr/local-llm-inference-notes/actions/workflows/ci.yml)
+> On Box, splitting Muse across two GPUs raised generation speed from 56 to 78 tokens per second.  A single GPU still finished the coding task **16.89 seconds sooner** because it read the prompt faster.
 
-## Where to start
+[![Box has two separate 32 GB Radeon cards. Strix shares 64 GB between the CPU and integrated graphics.](assets/systems.svg)](CURRENT.md)
 
-| To find | Read |
+<br>
+
+## 1. Two ways to fit a model
+
+[Box](engineering/box.md) can put a model on each card or split one across both.  [Strix](engineering/strix.md) shares memory with its operating system and swaps between two large models.  The [20 December 2026 inventory](CURRENT.md) lists the engines, model variants, and exceptions on both hosts.
+
+<br>
+
+## 2. Where time goes
+
+A model first reads the prompt (**prefill**), then writes the answer (**decode**).  A coding task can repeat both steps every time the model calls a tool.  In the [Muse comparison](notes/21-one-card-or-two.md), two cards spent an extra 22.58 seconds on the initial prompt alone.
+
+![Muse IQ4R read the first prompt in 43.50 seconds on one card and 66.08 on two. The full task took 62.05 and 78.94 seconds respectively.](assets/muse.svg)
+
+<br>
+
+## 3. How to compare runs
+
+Match the weights, prompt, cache, and hardware before comparing speeds.  Check the work itself, then test whether a real request succeeds after the change.  The [measurement rules](METHOD.md) explain what counts as a pass and when the evidence cannot support a comparison.
+
+<br>
+
+## 4. Tools you can run
+
+The [five portable tools](tools/README.md) grade answers, inspect model files, check context use, coordinate GPU handover, and resume downloads.  Start with the [offline checks](tools/README.md#offline-checks) to run the tests without a GPU.  The [historical harness](harness/README.md) illustrates a client configuration error.
+
+<br>
+
+## 5. What changed
+
+| Decision | Evidence |
 |---|---|
-| What runs now, including unresolved failures | [Current setup](CURRENT.md) |
-| The procedure for a new comparison | [Measurement rules](METHOD.md) |
-| Changes missing from the earlier repository | [7 November review](reviews/2026-11-07.md) |
-| Small tools to use elsewhere | [Tools and checks](tools/README.md) |
-| The older coding harness configuration | [Historical harness example](harness/README.md) |
+| **Keep both Muse sizes** | The smaller pack frees a card.  The larger pack matched the reference prediction more often, [97.67% against 91.36%](notes/21-one-card-or-two.md). |
+| **Choose which weights to compress** | Two 49.2 GB builds on Strix agreed with the original on [94.7% and 90.4%](notes/22-where-to-spend-the-bits.md) of next tokens in one sample. |
+| **Protect active replies** | Giving replies more turns cut the longest pause from [2.16 s to 0.42 s](notes/23-scheduling-a-long-prompt.md).  The new request waited longer. |
 
-I deployed the latest Strix coding model, but it failed several checks in its
-full suite on 6 November.  I had waived only its safety score.  I also adopted
-some Box models under specific waivers.  [CURRENT.md](CURRENT.md) separates what
-is serving from what passed qualification.
+> [!IMPORTANT]
+> A model can be in use with a failed or incomplete test.  The [decision record](engineering/operations.md) separates test results, exceptions, and recovery.
 
-## Why I keep these notes
-
-Local operators control the weights, configuration, and upgrades.  They also need to check model quality and how the tools handle data.
-Local inference alone does not establish confidentiality.
-
-Most of the work here answers ordinary questions.  Does a new backend improve
-the workload I use?  Will more context fit without making the machine
-unreliable?  Did an upgrade preserve tool calls and retrieval?  Can I restore
-the previous setup if it fails?
-
-The misleading results taught me as much as the successful changes.
-
-| Initial result | What the check found |
-|---|---|
-| About 7 tokens/s gained by changing the KV cache | A stale reference.  The matched comparison showed 3.4%, inside that experiment's band. |
-| A 58% speculative decoding improvement | Shorter, truncated output. |
-| A model scoring zero across fifty tasks | The harness had combined two model names into one invalid identifier. |
-| A model failing to follow instructions | Several runs had exhausted the output budget before producing an answer. |
-| All forty-eight embedding ranking cases passed | The new vectors still failed compatibility with the existing index and consumer. |
-
-The notes give the conditions and limits behind those findings.  They are
-measurements of these workloads, not a ranking of models for every use.
+<br>
 
 ## Investigations
 
-| # | Investigation | Recorded result |
-|:--:|---|---|
-| 01 | [ROCm 7.14 evaluation](notes/01-rocm-714-evaluation.md) | No material llama.cpp gain in that test.  The tested PyTorch wheels failed real operations. |
-| 02 | [Vulkan vs ROCm](notes/02-vulkan-vs-rocm.md) | Vulkan improved the tested serving workloads.  Box has since moved to other runtimes. |
-| 03 | [N-gram speculative decoding](notes/03-speculative-decoding-is-lossy.md) | Faster variants changed the greedy output.  None were adopted. |
-| 04 | [Diagnosing a broken quant](notes/04-diagnosing-a-broken-quant.md) | The suspect file was replaced.  Greedy decoding narrowed the diagnosis but could not prove it alone. |
-| 05 | [The stale performance reference](notes/05-the-control-that-killed-a-false-claim.md) | The smaller KV cache saved memory.  The claimed decode gain was withdrawn. |
-| 06 | [The operating system migration](notes/06-migrating-under-a-written-go-no-go.md) | Upgraded against a written plan, rollback, and verification list. |
-| 07 | [Failures in the verification tools](notes/07-when-the-verifier-is-wrong.md) | Worktree detection and stale manifests omitted the production runtime. |
-| 08 | [A benchmark without a model judge](notes/08-a-benchmark-with-no-judge.md) | Deterministic grading worked.  The task suite reached its ceiling twice. |
-| 09 | [Two misleading evaluation runs](notes/09-when-the-harness-scores-itself.md) | Model-name parsing and sampling explained the apparent failures. |
-| 10 | [Local patches and upstream](notes/10-carrying-a-patch-against-upstream.md) | One patch merged upstream.  Others remained local with different limits. |
-| 11 | [A compaction threshold beyond the server limit](notes/11-a-guard-that-trusts-its-own-number.md) | An ignored configuration key left the client using the wrong context limit. |
-| 12 | [Sampling profiles and repeatability](notes/12-four-sampling-profiles-three-rankings.md) | Three repeats produced different rankings.  The served profile stayed unchanged. |
-| 13 | [Comparing failure sets](notes/13-gating-on-the-failure-set.md) | Useful historical gate design.  Its early-exit procedure is superseded on these hosts. |
-| 14 | [Six rejected engine updates](notes/14-six-upstream-bumps-rejected.md) | None justified replacing the incumbent under the tested conditions. |
-| 15 | [Repeated output-budget errors](notes/15-the-same-false-negative-five-times.md) | Five false capability findings across four harnesses. |
-| 16 | [Coding harness permissions and capacity](notes/16-the-approval-gate-that-blocked-its-own-linter.md) | Routing, permission ordering, and missing language tools needed correction. |
-| 17 | [Shorter complete suites](notes/17-complete-tests-without-duplicate-work.md) | Reuse applicable references and remove repeated work while completing the planned checks. |
-| 18 | [Embedding compatibility](notes/18-a-passing-embedding-suite-that-could-not-replace-the-index.md) | Candidate ranking success did not establish compatibility with stored vectors. |
-| 19 | [DFlash memory and cancellation](notes/19-a-draft-that-fit-until-the-first-batch.md) | Two memory failures and a later cancellation crash.  No adoption. |
-| 20 | [Deployment and qualification](notes/20-serving-is-not-qualification.md) | The deployed Strix model failed its later full suite.  Restoration returned the same incumbent. |
+The [index of all 27 notes](notes/README.md) groups the experiments by problem.  The seven newest cover both machines.
 
-## Tools
+| Note | Finding |
+|:--:|---|
+| [21](notes/21-one-card-or-two.md) | One card finished the job sooner despite slower decode. |
+| [22](notes/22-where-to-spend-the-bits.md) | The position of the compressed weights mattered at the same file size. |
+| [23](notes/23-scheduling-a-long-prompt.md) | Smoother replies cost more time on a cold prompt. |
+| [24](notes/24-serving-nano.md) | One model needed different tests on the two hosts. |
+| [25](notes/25-parallel-workers.md) | The request launching the workers used a slot of its own. |
+| [26](notes/26-drafting-and-engine-updates.md) | A faster draft model helped one workload more than the whole run. |
+| [27](notes/27-reading-and-finding-pages.md) | Faster text extraction lost digits.  Finding a document could still miss the page. |
 
-The repository includes five standalone tools.  The evaluation tool also has
-two task generators.
+<br>
 
-| Tool | Purpose |
-|---|---|
-| [model-eval](tools/model-eval/) | Deterministic grading, task-level results, baseline summaries, and an optional historical failure-set gate |
-| [gguf-arch.py](tools/gguf-arch.py) | Read architecture and shape metadata from a GGUF header |
-| [gpu-mutex-guard.sh](tools/gpu-mutex-guard.sh) | Make a bounded, best-effort attempt to release image-generation VRAM before starting inference |
-| [context-readout.py](tools/context-readout.py) | Compare recorded prompt counts with configured context per slot, returning only metadata from SQLite |
-| [resume-dl.py](tools/resume-dl.py) | Resume a download after checking the response range and expected size |
+## Environment
 
-The portable evaluation suite is not the hosts' complete qualification runner.
-The safety, retrieval, family, client, and recovery checks described in later
-notes live in the host tooling.  The [review evidence](evidence/2026-11-07-review.json) records source hashes.
-The repository does not include private fixtures or logs.
+The [current build](CURRENT.md) uses two Radeon AI PRO R9700 cards on Box and a Radeon 8060S on Strix.  The [November review](reviews/2026-11-07.md) and the earlier single-card tests cover different hardware.  The [December review](reviews/2026-12-20.md) identifies the records behind the new measurements.
 
-## Checks
-
-These checks run the code against synthetic fixtures and loopback fake
-servers.  They do not run a model or require a GPU.
-
-```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements-dev.txt
-.venv/bin/ruff check .
-.venv/bin/ruff format --check .
-.venv/bin/mypy
-.venv/bin/pytest -q
-bash -n tools/gpu-mutex-guard.sh
-.venv/bin/shellcheck tools/gpu-mutex-guard.sh
-```
-
-CI also runs the tests and task generators on Python 3.8 and 3.13.  See
-[tools/README.md](tools/README.md) for requirements, commands, and known
-limits.
+<br>
 
 ## Licence
 
-MIT.  See [LICENSE](LICENSE).  [SECURITY.md](SECURITY.md) explains how to
-report a security issue.
+[MIT](LICENSE).  See the [security policy](SECURITY.md) for private reporting.

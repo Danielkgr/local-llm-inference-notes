@@ -1,12 +1,13 @@
-# A historical adoption gate based on failure sets
+# 13. Comparing failure sets
 
-The earlier adoption gate compared task failures rather than total scores.  It
-ran the tasks the incumbent had passed first and could stop after confirmed new
-failures.  On its first use, a reported recovery exposed a bad baseline row.
+[All notes](README.md)  /  Earlier experiment  /  [Current method](../METHOD.md)
 
-This is a historical procedure.  Since 27 October 2026, Box and Strix require
-the complete planned suite after a quality or speed miss.  See
-[METHOD.md](../METHOD.md) for the current procedure.
+Two candidates kept the existing passes.  An apparent recovery came from a capped reference answer.
+
+**Decision**  The failure sets still matter.  The current method continues the full suite after a miss.
+
+<details>
+<summary>Method, observations, and limits</summary>
 
 ## Why not compare totals
 
@@ -65,7 +66,7 @@ tasks absent from the baseline are reported rather than dropped, since they are
 neither passed nor failed there and excluding them silently would hide new
 coverage.
 
-## First real use: two candidates, one confounded recovery
+## Two candidates, one confounded recovery
 
 | candidate | stage 1 (baseline passed) | stage 2 (baseline failed) | new failures | verdict |
 |---|---|---|---|---|
@@ -105,3 +106,5 @@ This gate is retained as a historical design and a portable tool option.  Since
 failed gate.  They reuse applicable references and report errors as incomplete
 work.  See [METHOD.md](../METHOD.md) and [note
 17](17-complete-tests-without-duplicate-work.md).
+
+</details>

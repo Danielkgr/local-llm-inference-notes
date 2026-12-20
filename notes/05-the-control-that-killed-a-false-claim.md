@@ -1,9 +1,13 @@
-# A stale reference overstated the KV-cache gain
+# 05. Cache precision
 
-A q4_0 KV cache allowed a 31B model to move from 40,960 to 65,536 context while
-leaving more free VRAM.  An apparent decode gain came from comparison with a
-week-old reference.  A control measured in the same session reduced the gap to
-3.4%, within that experiment's declared band.
+[All notes](README.md)  /  Earlier experiment  /  [Current method](../METHOD.md)
+
+A smaller cache extended a 31B model from 40,960 to 65,536 tokens.  At that higher limit, the change freed 1.96 GiB.  The apparent speed gain fell to 3.4% against a matched reference.
+
+**Decision**  Keep the capacity gain.  The decode difference fell inside the original tolerance.
+
+<details>
+<summary>Method, observations, and limits</summary>
 
 ## Method
 
@@ -97,3 +101,5 @@ session had just demonstrated that a stray GPU process can perturb this box.
 
 The one-line change to reverse the decision is documented in place.  Knowing
 that something fits is not a reason to fit it.
+
+</details>

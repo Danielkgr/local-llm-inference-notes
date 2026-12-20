@@ -1,28 +1,11 @@
-# Security Policy
+# Reporting a security issue
 
-Local LLM Inference Notes is a record of measurements rather than a service,
-and its accompanying tools are small and standalone.  This policy covers the
-notes, the tools, and the code they ship.
+This policy covers the published tools, examples, and notes.
 
-## Reporting a vulnerability
+Please use **Report a vulnerability** in the repository's Security tab where available.  If that option is unavailable, open an issue asking for a private reporting channel.  Leave all technical details out of the public issue.
 
-Please report vulnerabilities privately.  If the repository has no private reporting option, open an issue asking for a private contact without including any technical details.
+In private, include the affected commit, expected and observed behaviour, and the smallest synthetic example that reproduces the problem.  Omit credentials, private messages, local configuration, and identifying information.  Describe self-propagating examples without attaching executable code.
 
-Please include what happened, the steps to reproduce it, and the version or
-commit you were using.  If your report contains a proof of concept that could
-spread on its own, describe what it does without attaching it, and share the
-working copy once we confirm we understand it.
+## Response and disclosure
 
-## What to expect
-
-We reply within 14 days.  We confirm we have received your report, and we tell
-you when we think the problem is fixed.  We name you in the fix notes unless
-you ask to stay anonymous, and we never ask you to sign a non-disclosure
-agreement to report a problem here.  This project does not offer a bug bounty.
-
-## Public disclosure
-
-We will not publish the details of a reported problem until it is fixed, and we
-ask that anyone who reports one keep it private until then.  Once a fix is
-released we disclose what was wrong and who reported it, unless the reporter
-prefers otherwise.
+Maintainers will acknowledge reports within 14 days and advise when a fix is available.  Please keep details private until the fix is released.  The project offers no bounty and requires no non-disclosure agreement.  Reporters can request anonymity.

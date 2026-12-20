@@ -1,10 +1,10 @@
-# Shorter tests by removing duplicate work
+# 17. One load per candidate
 
-On 27 October 2026, the testing procedure changed to reduce repeated work while
-retaining the complete planned suite.  An applicable reference could be reused,
-and one candidate load would cover coding, performance, tools, safety, and
-required retrieval.  A failed quality or speed gate would no longer end the
-run.
+[All notes](README.md)  /  October and November 2026  /  [Current method](../METHOD.md)
+
+After the 27 October procedure change, the November Strix suite covered 16 checks with one engine start and no reference reload.
+
+**Decision**  Reuse a matched reference and keep testing after a miss.  The complete run still failed.
 
 ## The expensive part was repetition
 

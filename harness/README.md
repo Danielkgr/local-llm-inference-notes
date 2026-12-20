@@ -1,34 +1,21 @@
-# Harness configuration
+# Historical coding client
 
-This is a historical example, not the current configuration on either host.
-Provider routes, models, context, permissions, and client behaviour have since
-changed.  The observed setup is described in [CURRENT.md](../CURRENT.md).
+[Investigation 16](../notes/16-the-approval-gate-that-blocked-its-own-linter.md)  /  [Current architecture](../CURRENT.md)
 
-The two historical examples here are the sanitised configuration described in [note
-16](../notes/16-the-approval-gate-that-blocked-its-own-linter.md).  They are
-published as a worked example, not as something to copy unchanged.
+The [OpenCode example](opencode.sanitised.json) shows how five agents ended up sharing one slot and how an approval rule caught a linter.  The [instruction example](AGENTS.md) records the matching client guidance.
 
-- `opencode.sanitised.json` is the agent, provider, permission, language server,
-  and formatter configuration.  Host names, network addresses, absolute home
-  paths, and model identifiers are replaced with placeholders.  A model
-  placeholder such as `Model-E-27B (Q5_K_M)` keeps the size, the quantisation,
-  and any role, and drops the name, as the notes do.  No credentials were ever
-  stored in this file.
-- `AGENTS.md` is the global instruction file injected into every session.  It
-  carries the delegation policy, the image inspection policy, and the house
-  rules.
+> [!WARNING]
+> This is a historical example with permissive rules.  Do not install it as an access policy.  The provider addresses use reserved example domains.  The example omits live integrations, machine paths, and custom commands.
 
-Two details matter when reading this example.
+<br>
 
-Permission rules resolve last match wins, so the order in each `bash` map is
-load bearing: the broad allow first, then the patterns that need approval, then
-the patterns that are never allowed.  The explicit allow for the tool path sits
-after the ask that would otherwise catch it, which is the fix described in the
-note.
+## Reading the configuration
 
-In the client version tested for the note, read-only agents carried denies and
-nothing else.  Adding a wildcard allow alongside those denies, in the same
-agent block, stops them taking effect for delegated child sessions, while still
-reading as correct in both the file and the API.  This is recorded
-version-specific behaviour.  It is not a guarantee about later clients.  Any
-new permission test on Box or Strix needs its own model-test authorisation.
+| Setting | What to check |
+|---|---|
+| **Provider** | Count independent engine slots.  Two aliases can share the same queue. |
+| **Rule order** | In the tested client, the last matching rule won.  A narrow tool exception followed the general approval rule.  Test both an allowed tool and a harmless denial. |
+| **Read-only agents** | The tested version handled child permissions differently from the displayed configuration.  Verify the delegated session directly. |
+| **Language tools** | The example uses executable names.  The path patterns illustrate ordering only.  They do not enforce filesystem isolation. |
+
+For the later two-host design, see [worker routing](../notes/25-parallel-workers.md).
