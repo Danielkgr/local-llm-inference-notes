@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="448" viewBox="0 0 1000 448" role="img" aria-labelledby="title desc">
+  <title id="title">Combined output on Box by number of concurrent streams</title>
+  <desc id="desc">Total tokens per second at one, two, four, six, and eight streams. Swift Qwen4 produced 286, 389, 470, 514, and 501. Flash-Next produced 266, 363, 510, 523, and 583. Source: note 25, December 2026.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="0.5">
+      <stop stop-color="#0d253f"/><stop offset="1" stop-color="#111029"/>
+    </linearGradient>
+    <linearGradient id="swift" x2="0" y2="1">
+      <stop stop-color="#78ebef"/><stop offset="1" stop-color="#229fae"/>
+    </linearGradient>
+    <linearGradient id="flash" x2="0" y2="1">
+      <stop stop-color="#c9afff"/><stop offset="1" stop-color="#8964e3"/>
+    </linearGradient>
+    <style>
+      text {font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;fill:#f1f6ff;font-size:31px;font-weight:600}
+      .axis {fill:#bacce4;font-size:27px;font-weight:500}
+      .value {font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:30px;font-weight:600}
+      .a {fill:#83ecf4}
+      .b {fill:#d3bfff}
+    </style>
+  </defs>
+  <rect width="1000" height="448" rx="24" fill="url(#bg)"/>
+  <rect x="36" y="33" width="23" height="23" rx="4" fill="url(#swift)"/>
+  <text x="72" y="55">Swift Qwen4</text>
+  <rect x="318" y="33" width="23" height="23" rx="4" fill="url(#flash)"/>
+  <text x="354" y="55">Flash-Next</text>
+  <text class="axis" x="965" y="54" text-anchor="end">Total tokens per second</text>
+  <g stroke="#849dc8" stroke-opacity=".24" stroke-dasharray="6 6">
+    <path d="M28 120H972 M28 200H972 M28 280H972"/>
+  </g>
+  <path d="M28 360H972" stroke="#6a84a6" stroke-width="1.6"/>
+  <g text-anchor="middle">
+    <g transform="translate(124 0)">
+      <path fill="url(#swift)" d="M-67 360v-107.4q0 -7 7 -7h46q7 0 7 7V360Z"/>
+      <text x="-37" y="231.6" class="value a">286</text>
+      <path fill="url(#flash)" d="M7 360v-99.4q0 -7 7 -7h46q7 0 7 7V360Z"/>
+      <text x="37" y="239.6" class="value b">266</text>
+      <text class="axis" y="408">1 stream</text>
+    </g>
+    <g transform="translate(312 0)">
+      <path fill="url(#swift)" d="M-67 360v-148.6q0 -7 7 -7h46q7 0 7 7V360Z"/>
+      <text x="-37" y="190.4" class="value a">389</text>
+      <path fill="url(#flash)" d="M7 360v-138.2q0 -7 7 -7h46q7 0 7 7V360Z"/>
+      <text x="37" y="200.8" class="value b">363</text>
+      <text class="axis" y="408">2 streams</text>
+    </g>
+    <g transform="translate(500 0)">
+      <path fill="url(#swift)" d="M-67 360v-181.0q0 -7 7 -7h46q7 0 7 7V360Z"/>
+      <text x="-37" y="158.0" class="value a">470</text>
+      <path fill="url(#flash)" d="M7 360v-197.0q0 -7 7 -7h46q7 0 7 7V360Z"/>
+      <text x="37" y="142.0" class="value b">510</text>
+      <text class="axis" y="408">4 streams</text>
+    </g>
+    <g transform="translate(688 0)">
+      <path fill="url(#swift)" d="M-67 360v-198.6q0 -7 7 -7h46q7 0 7 7V360Z"/>
+      <text x="-37" y="140.4" class="value a">514</text>
+      <path fill="url(#flash)" d="M7 360v-202.2q0 -7 7 -7h46q7 0 7 7V360Z"/>
+      <text x="37" y="136.8" class="value b">523</text>
+      <text class="axis" y="408">6 streams</text>
+    </g>
+    <g transform="translate(876 0)">
+      <path fill="url(#swift)" d="M-67 360v-193.4q0 -7 7 -7h46q7 0 7 7V360Z"/>
+      <text x="-37" y="145.6" class="value a">501</text>
+      <path fill="url(#flash)" d="M7 360v-226.2q0 -7 7 -7h46q7 0 7 7V360Z"/>
+      <text x="37" y="112.8" class="value b">583</text>
+      <text class="axis" y="408">8 streams</text>
+    </g>
+  </g>
+</svg>
